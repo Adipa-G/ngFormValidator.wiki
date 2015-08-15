@@ -33,6 +33,28 @@ You can always override the default validation message in the last parameter for
 </form>
 ```
 
+### **Dynamic validation** <br/>
+All the validation parameters can be configured using model, also it can be enabled or disabled 
+
+```html
+<form name="introVariableform" ng-controller="introVariable">
+    <div class="form-group">
+        <label for="requiredField">Enable validation</label>
+        <input type="checkbox" class="checkbox" ng-model="model.enableValidation">
+    </div>
+    <div class="form-group">
+        <label for="requiredField">Validation Message</label>
+        <input type="text" class="form-control" ng-model="model.validationMessage">
+    </div>
+    <div class="form-group" validator="required[model.enableValidation,model.validationMessage]">
+        <label for="requiredField">Required Field</label>
+        <input type="text" class="form-control" id="requiredField" name="requiredField"
+               placeholder="Required Field" ng-model="model.requiredField">
+    </div>
+    <button type="submit" class="btn btn-default" ng-disabled="!introVariableform.$valid">Submit</button>
+</form>
+```
+
 ### **String validation** <br/>
 String validation accepts 3 arguments. First one for minimum length, second for maximum length and third for the message.
 
@@ -50,6 +72,60 @@ String validation accepts 3 arguments. First one for minimum length, second for 
         <label for="field2To3">2 to 3 Length Field</label>
         <input type="text" class="form-control" id="field2To3" name="field2To3"
                placeholder="With Default Message" ng-model="field2To3">
+    </div>
+    <button type="submit" class="btn btn-default" ng-disabled="!introform.$valid">Submit</button>
+</form>
+```
+
+### **Number validation** <br/>
+Number validation accepts 3 arguments. First one for minimum value, second for maximum value and third for the message.
+
+```html
+﻿<form name="introform" ng-controller="numbers">
+    <div class="form-group" validator="number[200,300]">
+        <label for="field2To3">Number between 200 and 300</label>
+        <input type="text" class="form-control" id="field2To3" name="field200To300"
+               placeholder="Enter a Number" ng-model="model.field200To300">
+    </div>
+    <button type="submit" class="btn btn-default" ng-disabled="!introform.$valid">Submit</button>
+</form>
+```
+
+### **Pattern validation** <br/>
+Validaion based on regular expressions.
+
+```html
+﻿<form name="introform" ng-controller="pattern">
+    <div class="form-group" validator="regex['\S+@\S+\.\S+']">
+        <label for="fieldRegex">Specific pattern</label>
+        <input type="text" class="form-control" id="patternField" name="patternField"
+               placeholder="Enter a text" ng-model="model.patternField">
+    </div>
+    <button type="submit" class="btn btn-default" ng-disabled="!introform.$valid">Submit</button>
+</form>
+```
+
+### **Email validation** <br/>
+Validation for email address
+```html
+﻿﻿<form name="introform" ng-controller="email">
+    <div class="form-group" validator="email">
+        <label for="fieldEmail">Email</label>
+        <input type="text" class="form-control" id="emailField" name="emailField"
+               placeholder="Enter an email address" ng-model="model.emailField">
+    </div>
+    <button type="submit" class="btn btn-default" ng-disabled="!introform.$valid">Submit</button>
+</form>
+```
+
+### **Url validation** <br/>
+Validation for Url
+```html
+﻿﻿﻿<form name="introform" ng-controller="url">
+    <div class="form-group" validator="url">
+        <label for="fieldRegex">Url</label>
+        <input type="text" class="form-control" id="urlField" name="urlField"
+               placeholder="Enter a Url" ng-model="model.urlField">
     </div>
     <button type="submit" class="btn btn-default" ng-disabled="!introform.$valid">Submit</button>
 </form>
