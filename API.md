@@ -130,3 +130,43 @@ Validation for Url
     <button type="submit" class="btn btn-default" ng-disabled="!introform.$valid">Submit</button>
 </form>
 ```
+
+### **EqualTo validation** <br/>
+Check given field is equal to another field (can be used for passwords and email address verifications)
+```html
+﻿﻿﻿﻿<form name="introform" ng-controller="equalTo">
+    <div class="form-group">
+        <label for="emailField">Email</label>
+        <input type="text" class="form-control" id="urlField" name="emailField"
+               placeholder="Enter an email address" ng-model="model.email">
+    </div>
+    <div class="form-group" validator="equalTo['emailField']">
+        <label for="confirmEmailField">Confirm Email</label>
+        <input type="text" class="form-control" id="urlField" name="confirmEmailField"
+               placeholder="Enter a Url" ng-model="model.confirmEmail">
+    </div>
+    <button type="submit" class="btn btn-default" ng-disabled="!introform.$valid">Submit</button>
+</form>
+```
+
+### **Custom validation** <br/>
+Customized validations
+```html
+﻿﻿﻿﻿﻿<form name="introform" ng-controller="custom">
+    <div class="form-group" validator="custom['customValidate']">
+        <label for="customField">Odd Number</label>
+        <input type="text" class="form-control" name="customField"
+               placeholder="Enter an odd number" ng-model="model.customField">
+    </div>
+    <button type="submit" class="btn btn-default" ng-disabled="!introform.$valid">Submit</button>
+</form>
+```
+
+```javascript
+angular.module('validatorApp').controller('custom', ['$scope', function ($scope) {
+	$scope.model = { customField : 0 };
+	$scope.customValidate = function(value){
+	  return { valid : value%2 === 1, message : 'Should be an odd number' };  
+	};
+}]);
+```
