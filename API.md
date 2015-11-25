@@ -170,3 +170,16 @@ angular.module('validatorApp').controller('custom', ['$scope', function ($scope)
 	};
 }]);
 ```
+
+### **Multiple validators** <br/>
+Multiple validators attached to the same field.
+```html
+<form name="introform" ng-controller="multiple">
+    <div class="form-group" validator="regex['\S+@\S+\.\S+'],string[5,20]">
+        <label for="fieldRegex">Multiple Validators</label>
+        <input type="text" class="form-control" id="lengthAndRegex" name="lengthAndRegex"
+               placeholder="Enter a text" ng-model="model.lengthAndRegex">
+    </div>
+    <button type="submit" class="btn btn-default" ng-disabled="!introform.$valid">Submit</button>
+</form>
+```
